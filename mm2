@@ -1,0 +1,392 @@
+-- Создание стильного современного GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MM2UltimateUI"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = game.CoreGui
+
+-- Основной контейнер
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.35, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 420, 0, 480)
+MainFrame.ClipsDescendants = true
+
+-- Скругление углов
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = MainFrame
+
+-- Эффект тени
+local DropShadow = Instance.new("ImageLabel")
+DropShadow.Name = "DropShadow"
+DropShadow.Parent = MainFrame
+DropShadow.BackgroundTransparency = 1
+DropShadow.Size = UDim2.new(1, 12, 1, 12)
+DropShadow.Position = UDim2.new(-0.05, 0, -0.05, 0)
+DropShadow.Image = "rbxassetid://5554236805"
+DropShadow.ImageColor3 = Color3.new(0, 0, 0)
+DropShadow.ImageTransparency = 0.8
+DropShadow.ScaleType = Enum.ScaleType.Slice
+DropShadow.SliceCenter = Rect.new(23, 23, 277, 277)
+
+-- Верхняя панель с градиентом
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+TopBar.BorderSizePixel = 0
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+
+local TopBarCorner = Instance.new("UICorner")
+TopBarCorner.CornerRadius = UDim.new(0, 8)
+TopBarCorner.Parent = TopBar
+
+-- Градиент для верхней панели
+local UIGradient = Instance.new("UIGradient")
+UIGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(180, 80, 220)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(100, 60, 200))
+})
+UIGradient.Rotation = 90
+UIGradient.Parent = TopBar
+
+-- Заголовок с иконкой
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Parent = TopBar
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(0.7, 0, 1, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "   🎮 MM2 Ultimate"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Индикатор статуса
+local StatusIndicator = Instance.new("Frame")
+StatusIndicator.Name = "StatusIndicator"
+StatusIndicator.Parent = Title
+StatusIndicator.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+StatusIndicator.BorderSizePixel = 0
+StatusIndicator.Size = UDim2.new(0, 8, 0, 8)
+StatusIndicator.Position = UDim2.new(0, 5, 0.5, -4)
+
+local StatusCorner = Instance.new("UICorner")
+StatusCorner.CornerRadius = UDim.new(1, 0)
+StatusCorner.Parent = StatusIndicator
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Parent = TopBar
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Size = UDim2.new(0.3, -40, 1, 0)
+StatusLabel.Position = UDim2.new(0.7, 0, 0, 0)
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.Text = "ACTIVE"
+StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+StatusLabel.TextSize = 12
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+-- Кнопка закрытия (стильная)
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Parent = TopBar
+CloseButton.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+CloseButton.BorderSizePixel = 0
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Position = UDim2.new(1, -35, 0.5, -15)
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Text = "×"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 24
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0.5, 0)
+CloseCorner.Parent = CloseButton
+
+-- Контейнер для вкладок
+local TabsContainer = Instance.new("Frame")
+TabsContainer.Name = "TabsContainer"
+TabsContainer.Parent = MainFrame
+TabsContainer.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+TabsContainer.BorderSizePixel = 0
+TabsContainer.Size = UDim2.new(1, 0, 0, 40)
+TabsContainer.Position = UDim2.new(0, 0, 0, 40)
+
+-- Контейнер для контента
+local ContentFrame = Instance.new("ScrollingFrame")
+ContentFrame.Name = "ContentFrame"
+ContentFrame.Parent = MainFrame
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.Size = UDim2.new(1, -20, 1, -90)
+ContentFrame.Position = UDim2.new(0, 10, 0, 85)
+ContentFrame.ScrollBarThickness = 3
+ContentFrame.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 110)
+
+-- Создание вкладок
+local tabs = {
+    {Name = "Combat", Icon = "⚔️", Color = Color3.fromRGB(255, 80, 80)},
+    {Name = "Visuals", Icon = "👁️", Color = Color3.fromRGB(80, 160, 255)},
+    {Name = "Misc", Icon = "🔧", Color = Color3.fromRGB(255, 180, 60)},
+    {Name = "Settings", Icon = "⚙️", Color = Color3.fromRGB(120, 220, 120)}
+}
+
+-- Функция для создания стильных кнопок
+local function CreateModernButton(name, text, icon, color)
+    local button = Instance.new("TextButton")
+    button.Name = name
+    button.Parent = ContentFrame
+    button.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+    button.BorderSizePixel = 0
+    button.Size = UDim2.new(1, 0, 0, 50)
+    button.Font = Enum.Font.Gotham
+    button.Text = "   " .. icon .. "  " .. text
+    button.TextColor3 = Color3.fromRGB(220, 220, 220)
+    button.TextSize = 16
+    button.TextXAlignment = Enum.TextXAlignment.Left
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = button
+    
+    local leftAccent = Instance.new("Frame")
+    leftAccent.Name = "LeftAccent"
+    leftAccent.Parent = button
+    leftAccent.BackgroundColor3 = color
+    leftAccent.BorderSizePixel = 0
+    leftAccent.Size = UDim2.new(0, 4, 0.7, 0)
+    leftAccent.Position = UDim2.new(0, 8, 0.15, 0)
+    
+    local accentCorner = Instance.new("UICorner")
+    accentCorner.CornerRadius = UDim.new(0.5, 0)
+    accentCorner.Parent = leftAccent
+    
+    -- Анимация при наведении
+    button.MouseEnter:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.2),
+            {BackgroundColor3 = Color3.fromRGB(60, 60, 65)}
+        ):Play()
+    end)
+    
+    button.MouseLeave:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.2),
+            {BackgroundColor3 = Color3.fromRGB(50, 50, 55)}
+        ):Play()
+    end)
+    
+    return button
+end
+
+-- Функция для создания переключателей
+local function CreateModernToggle(name, text, icon, default)
+    local toggleFrame = Instance.new("Frame")
+    toggleFrame.Name = name
+    toggleFrame.Parent = ContentFrame
+    toggleFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+    toggleFrame.BorderSizePixel = 0
+    toggleFrame.Size = UDim2.new(1, 0, 0, 50)
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = toggleFrame
+    
+    local label = Instance.new("TextLabel")
+    label.Name = "Label"
+    label.Parent = toggleFrame
+    label.BackgroundTransparency = 1
+    label.Size = UDim2.new(0.7, 0, 1, 0)
+    label.Font = Enum.Font.Gotham
+    label.Text = "   " .. icon .. "  " .. text
+    label.TextColor3 = Color3.fromRGB(220, 220, 220)
+    label.TextSize = 16
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    
+    local toggleButton = Instance.new("TextButton")
+    toggleButton.Name = "Toggle"
+    toggleButton.Parent = toggleFrame
+    toggleButton.BackgroundColor3 = default and Color3.fromRGB(0, 200, 80) or Color3.fromRGB(80, 80, 85)
+    toggleButton.BorderSizePixel = 0
+    toggleButton.Size = UDim2.new(0, 60, 0, 30)
+    toggleButton.Position = UDim2.new(1, -70, 0.5, -15)
+    toggleButton.Text = ""
+    
+    local toggleCorner = Instance.new("UICorner")
+    toggleCorner.CornerRadius = UDim.new(1, 0)
+    toggleCorner.Parent = toggleButton
+    
+    local toggleCircle = Instance.new("Frame")
+    toggleCircle.Name = "Circle"
+    toggleCircle.Parent = toggleButton
+    toggleCircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    toggleCircle.BorderSizePixel = 0
+    toggleCircle.Size = UDim2.new(0, 26, 0, 26)
+    toggleCircle.Position = default and UDim2.new(1, -28, 0.5, -13) or UDim2.new(0, 2, 0.5, -13)
+    
+    local circleCorner = Instance.new("UICorner")
+    circleCorner.CornerRadius = UDim.new(1, 0)
+    circleCorner.Parent = toggleCircle
+    
+    -- Анимация переключения
+    local toggled = default
+    toggleButton.MouseButton1Click:Connect(function()
+        toggled = not toggled
+        local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+        
+        if toggled then
+            game:GetService("TweenService"):Create(
+                toggleButton,
+                tweenInfo,
+                {BackgroundColor3 = Color3.fromRGB(0, 200, 80)}
+            ):Play()
+            game:GetService("TweenService"):Create(
+                toggleCircle,
+                tweenInfo,
+                {Position = UDim2.new(1, -28, 0.5, -13)}
+            ):Play()
+        else
+            game:GetService("TweenService"):Create(
+                toggleButton,
+                tweenInfo,
+                {BackgroundColor3 = Color3.fromRGB(80, 80, 85)}
+            ):Play()
+            game:GetService("TweenService"):Create(
+                toggleCircle,
+                tweenInfo,
+                {Position = UDim2.new(0, 2, 0.5, -13)}
+            ):Play()
+        end
+    end)
+    
+    return toggleFrame
+end
+
+-- Добавление элементов в GUI
+local layout = Instance.new("UIListLayout")
+layout.Parent = ContentFrame
+layout.Padding = UDim.new(0, 10)
+
+-- Combat Tab элементы
+CreateModernToggle("AutoFarm", "Auto Farm", "🔫", false)
+CreateModernToggle("SpeedHack", "Speed Hack", "⚡", false)
+CreateModernToggle("ESP", "Player ESP", "👁️", false)
+CreateModernToggle("NoClip", "NoClip", "👻", false)
+CreateModernButton("KillAll", "Kill All Players", "💀", Color3.fromRGB(255, 80, 80))
+CreateModernToggle("AutoGlitch", "Auto Glitch", "🌀", false)
+CreateModernToggle("InfiniteJump", "Infinite Jump", "🦘", false)
+
+-- Добавление спейсера
+local spacer = Instance.new("Frame")
+spacer.Parent = ContentFrame
+spacer.BackgroundTransparency = 1
+spacer.Size = UDim2.new(1, 0, 0, 20)
+
+-- Создание вкладок навигации
+for i, tab in ipairs(tabs) do
+    local tabButton = Instance.new("TextButton")
+    tabButton.Name = tab.Name .. "Tab"
+    tabButton.Parent = TabsContainer
+    tabButton.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+    tabButton.BorderSizePixel = 0
+    tabButton.Size = UDim2.new(0.25, 0, 1, 0)
+    tabButton.Position = UDim2.new(0.25 * (i-1), 0, 0, 0)
+    tabButton.Font = Enum.Font.Gotham
+    tabButton.Text = tab.Icon .. "\n" .. tab.Name
+    tabButton.TextColor3 = Color3.fromRGB(180, 180, 180)
+    tabButton.TextSize = 12
+    tabButton.TextYAlignment = Enum.TextYAlignment.Bottom
+    
+    -- Индикатор активной вкладки
+    local indicator = Instance.new("Frame")
+    indicator.Name = "Indicator"
+    indicator.Parent = tabButton
+    indicator.BackgroundColor3 = tab.Color
+    indicator.BorderSizePixel = 0
+    indicator.Size = UDim2.new(1, 0, 0, 3)
+    indicator.Position = UDim2.new(0, 0, 1, -3)
+    indicator.Visible = i == 1
+    
+    tabButton.MouseButton1Click:Connect(function()
+        -- Подсветка активной вкладки
+        for _, btn in pairs(TabsContainer:GetChildren()) do
+            if btn:IsA("TextButton") then
+                btn.TextColor3 = Color3.fromRGB(180, 180, 180)
+                btn.Indicator.Visible = false
+            end
+        end
+        tabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+        indicator.Visible = true
+    end)
+end
+
+-- Анимация открытия
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+game:GetService("TweenService"):Create(
+    MainFrame,
+    TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+    {Size = UDim2.new(0, 420, 0, 480), Position = UDim2.new(0.35, 0, 0.3, 0)}
+):Play()
+
+-- Функционал закрытия
+CloseButton.MouseButton1Click:Connect(function()
+    game:GetService("TweenService"):Create(
+        MainFrame,
+        TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In),
+        {Size = UDim2.new(0, 0, 0, 0), Position = UDim2.new(0.5, 0, 0.5, 0)}
+    ):Play()
+    wait(0.3)
+    ScreenGui:Destroy()
+end)
+
+-- Перетаскивание окна
+local dragging
+local dragInput
+local dragStart
+local startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+TopBar.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        update(input)
+    end
+end)
+
+-- Горячая клавиша для показа/скрытия
+game:GetService("UserInputService").InputBegan:Connect(function(input, processed)
+    if not processed then
+        if input.KeyCode == Enum.KeyCode.RightControl then
+            MainFrame.Visible = not MainFrame.Visible
+        end
+    end
+end)
